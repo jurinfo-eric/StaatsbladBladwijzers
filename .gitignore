@@ -1,0 +1,7 @@
+bin/
+obj/
+_controle/
+.vs/
+*.user
+*.suo
+*.exe

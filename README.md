@@ -1,6 +1,8 @@
-# StaatsbladBladwijzers – versie 1.0
+# StaatsbladBladwijzers – versie 1.0.1 (testversie)
 
 Onafhankelijke Nederlandstalige Windows-applicatie die automatisch aanklikbare, hiërarchische bladwijzers toevoegt aan PDF-bestanden van het Belgisch Staatsblad en andere wetteksten. Dit is geen officiële overheidstoepassing.
+
+> **Testversie:** de nieuwe build is geslaagd, maar niet volledig onafhankelijk gevalideerd. Zie de veiligheidsinformatie hieronder.
 
 ## Download en gebruik
 
@@ -29,40 +31,30 @@ Microsoft Defender SmartScreen kan bij het downloaden of starten waarschuwen of 
 
 U kunt het publieke EXE-bestand aanvullend laten controleren via https://www.virustotal.com. Een gunstig resultaat biedt geen absolute veiligheidsgarantie. Geüploade bestanden kunnen met beveiligingspartners worden gedeeld; upload geen vertrouwelijke documenten. Vraag in een professionele omgeving vooraf toestemming aan de IT-verantwoordelijke en respecteer het beveiligingsbeleid.
 
-### Resultaten van de veiligheidscontrole via VirusTotal
+### Veiligheidscontrole van versie 1.0.1 (23 december 2026)
 
-Het uitvoerbare bestand StaatsbladBladwijzers.exe werd op 23 december 2026 gecontroleerd via VirusTotal.
+- VirusTotal: 1 van 67 beveiligingsleveranciers meldde een detectie, Bkav Pro (W32.Malware.525C0414).
+- Volgens de ontwikkelaar heeft AVG het bestand na aanvullende controle toegelaten.
+- NuGet-audit van directe en indirecte pakketten: geen kwetsbare pakketten gemeld door de gebruikte bron.
+- SHA-256: `38cc13a2c7817d4f9f82429a7e2e8712957570f34aa491991eabddc12fd854ae`
+- [VirusTotal-rapport van versie 1.0.1](https://www.virustotal.com/gui/file/38cc13a2c7817d4f9f82429a7e2e8712957570f34aa491991eabddc12fd854ae).
 
-- Antivirusdetecties: 1 op 69.
-- Beveiligingsleverancier: Bkav Pro.
-- Detectiemelding: W32.Malware.DA43DAFF.
-- Geen malwaredetecties, IDS- of Sigma-detecties in de getoonde gedragsanalyse. Wel werden technische gedragsindicatoren vastgesteld die nader onderzoek vereisen.
+Een vals-positieve detectie is mogelijk, maar niet vastgesteld. De scan is geen garantie van veiligheid. De applicatie gebruikt een PdfPig-prerelease. De verwerking van PDF's moet met vertrouwde bestanden worden getest; de specifieke correctie voor [CVE-2026-150677](https://github.com/advisories/GHSA-5h2j-f7p2-ffcx) is nog niet onafhankelijk bevestigd. Gebruik geen onbekende of verdachte PDF's. Schakel beveiligingssoftware niet uit.
 
-De ontwikkelaar heeft vastgesteld dat Bkav Pro ook bij andere door hem ontwikkelde applicaties vergelijkbare waarschuwingen geeft.
+### Resultaten van de oorspronkelijke VirusTotal-controle (versie 1.0)
 
-Mogelijk betreft het een foutieve detectie (false positive). Dit kan echter niet met zekerheid worden vastgesteld.
+Het oorspronkelijke EXE-bestand werd volgens de getoonde resultaten op 23 december 2026 door 1 van 69 antivirusleveranciers gemarkeerd: Bkav Pro, W32.Malware.DA43DAFF. De getoonde gedragsanalyse vermeldde geen malware-, IDS- of Sigma-detecties, maar wel technische indicatoren die niet volledig verklaard zijn. De ontwikkelaar meldt soortgelijke Bkav-meldingen bij andere eigen applicaties. Een vals-positieve detectie is mogelijk, maar niet bewezen.
 
-**Rechtstreeks VirusTotal-analyserapport:**
+- [Oorspronkelijk VirusTotal-rapport](https://www.virustotal.com/gui/file/8b3eb92b140bf6e35fdc725571495121d74657b2edb7e152340f1b7c46082289)
+- SHA-256 van het oorspronkelijke EXE-bestand: `8b3eb92b140bf6e35fdc725571495121d74657b2edb7e152340f1b7c46082289`.
 
-https://www.virustotal.com/gui/file/8b3eb92b140bf6e35fdc725571495121d74657b2edb7e152340f1b7c46082289
-
-**SHA-256-controlegetal:**
-
-`8b3eb92b140bf6e35fdc725571495121d74657b2edb7e152340f1b7c46082289`
+Deze resultaten gelden uitsluitend voor dat bestand, **niet** voor de nieuwe versie 1.0.1. Een nieuwe compilatie moet afzonderlijk worden gecontroleerd. De oorspronkelijke versie gebruikt een niet langer ondersteunde .NET 8-runtime; tevens is voor PdfPig 0.1.16 een mogelijk crashprobleem gemeld (CVE-2026-150677). Zie [BUILD.md](BUILD.md). Gebruik de originele EXE niet als nieuwe release.
 
 ### Aanvullende informatie voor gebruikers van AVG Antivirus
 
-AVG Antivirus kan bij het eerste gebruik de uitvoering tijdelijk onderbreken om een aanvullende veiligheidsanalyse uit te voeren.
+AVG kan bij eerste gebruik de uitvoering tijdelijk onderbreken. Volgens de ontwikkelaar duren dergelijke controles bij zijn applicaties doorgaans ongeveer 30 seconden, waarna AVG ze toelaat. Laat de controle afronden, schakel de beveiliging niet uit en voer een geblokkeerd of verdacht bestand niet uit zonder nader onderzoek.
 
-Uit de praktijkervaring van de ontwikkelaar blijkt dat dergelijke controles bij zijn zelf ontwikkelde applicaties doorgaans ongeveer 30 seconden duren, waarna AVG de uitvoering toelaat.
-
-Laat deze controle volledig afronden en schakel uw antivirusbeveiliging niet uit.
-
-### Algemene veiligheidsopmerking
-
-Geen enkele antiviruscontrole biedt een absolute veiligheidsgarantie. De analyseresultaten kunnen in de toekomst wijzigen. Gebruikers worden aangemoedigd om zelf een actuele veiligheidscontrole uit te voeren en de geldende beveiligingsvoorschriften te respecteren.
-
-
+Geen enkele antiviruscontrole biedt absolute veiligheid; resultaten kunnen wijzigen.
 
 ## Disclaimer – afwijzing van aansprakelijkheid
 
@@ -74,4 +66,4 @@ Dit is uitsluitend een technisch hulpmiddel, geen juridisch advies. Bladwijzers 
 
 ## Broncode en licentie
 
-De applicatie wordt aangeboden onder GNU AGPL-3.0. Zie LICENSE, THIRD-PARTY-NOTICES.md en BUILD.md. De toepasselijke rechten en voorwaarden van externe bibliotheken blijven gelden.
+De applicatie wordt aangeboden onder GNU AGPL-3.0-only, onder voorbehoud dat de rechthebbende met die licentie instemt. De broncode van de release en de bijbehorende bibliotheken moet kosteloos en overeenkomstig de licentie beschikbaar blijven. Zie LICENSE, THIRD-PARTY-NOTICES.md en BUILD.md. De toepasselijke rechten en voorwaarden van externe bibliotheken blijven gelden.

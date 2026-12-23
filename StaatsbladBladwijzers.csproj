@@ -2,11 +2,16 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
+    <Version>1.0.1</Version>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1900;NU1901;NU1902;NU1903;NU1904;NU1905</WarningsAsErrors>
     <AssemblyName>StaatsbladBladwijzers</AssemblyName>
     <RootNamespace>StaatsbladBladwijzers</RootNamespace>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
@@ -26,9 +31,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="PdfPig" Version="0.1.*" />
-    <PackageReference Include="itext" Version="8.0.*" />
-    <PackageReference Include="itext.bouncy-castle-adapter" Version="8.0.*" />
+    <PackageReference Include="PdfPig" Version="[0.1.17-alpha-202612210020-7f8a4]" />
+    <PackageReference Include="itext" Version="[8.0.6]" />
+    <PackageReference Include="itext.bouncy-castle-adapter" Version="[8.0.6]" />
+    <PackageReference Include="BouncyCastle.Cryptography" Version="[2.7.0]" />
+    <PackageReference Include="Newtonsoft.Json" Version="[13.0.1]" />
+    <PackageReference Include="System.Private.Uri" Version="[4.3.2]" />
   </ItemGroup>
 
 </Project>

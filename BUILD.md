@@ -1,10 +1,13 @@
-# Compileren
+# Compileren en controleren — versie 1.0.1
 
-Gebruik Windows x64 met de .NET 8 SDK. Open een terminal in de map met het .csproj-bestand en voer uit:
+**Testkandidaat.** De compilatie op Windows met SDK 10.0.405 en runtime 10.0.16 is geslaagd op 23 december 2026. De functionele test en verificatie van PDF-metadata blijven afzonderlijke punten. Windows x64, .NET 10 SDK (LTS; gebruik de recentste beveiligingspatch). De oorspronkelijke versie gebruikte .NET 8.0.34, buiten ondersteuning sinds 10 november 2026.
 
-```powershell
-dotnet restore StaatsbladBladwijzers.csproj
-dotnet publish StaatsbladBladwijzers.csproj -c Release -r win-x64 --self-contained true
-```
+- Installeer zo nodig de actuele .NET 10 SDK via https://dotnet.microsoft.com/download/dotnet/10.0.
+- Start in de repositorymap `CONTROLEER-EN-BOUW.cmd` (lees het desgewenst eerst in Kladblok). Dit werkt uitsluitend lokaal, maakt geen GitHub-release, en schakelt geen beveiliging uit.
+- De opdracht herstelt pakketten met audit voor directe en transitieve afhankelijkheden, schrijft een lockbestand, publiceert een zelfstandig Windows x64 EXE en schrijft de hash, auditlijst en inventaris in `_controle`. Het script bundelt de controlebestanden in `_controle/CONTROLE-RESULTATEN.zip`; deel dit privé, niet publiek.
+- De PdfPig-versie is een prerelease van 21 december 2026, gekozen als testkandidaat na CVE-2026-150677. De patch is upstream aangeduid met commit d1d74b19f2b4714ead5eef364fea51ee51a21e0b; de aanwezigheid in deze exacte NuGet-build moet nog worden bevestigd. Een bekende vaste stabiele versie is nog niet geverifieerd. Ga niet publiek met deze prerelease totdat de fix en werking zijn bevestigd. Een auditor kan de CVE missen omdat de advisory niet aan een NuGet-pakket gekoppeld is.
+- Bouw opnieuw vanuit dezelfde vastgelegde broncode en `packages.lock.json` met `dotnet restore --locked-mode` en `dotnet publish -c Release -r win-x64 --self-contained true --no-restore`. Leg de SDK-versie en runtimepatch vast; identieke bytes zijn niet gegarandeerd.
 
-De verwachte uitvoermap is `bin/Release/net8.0-windows/win-x64/publish/`. Het project is ingesteld op een gecomprimeerd zelfstandig EXE-bestand. De aangeleverde projectversies bevatten jokertekens; voor een reproduceerbare build moeten de exacte oorspronkelijke NuGet-versies worden vastgelegd. Deze instructies zijn niet getest in Windows.
+Handmatige test: open een openbare PDF van het Belgisch Staatsblad, analyseer deze, maak de bladwijzers aan, open het resultaat en vergelijk de werking met de oorspronkelijke versie. Controleer via de documenteigenschappen (in Acrobat Reader: Bestand > Eigenschappen > Beschrijving, eventueel Aanvullende metagegevens) de iText Producer-regel en de velden iTextCopyright en iTextLicense. Behoud originele auteurs- en titelvelden. Test ook annuleren en een niet-herkenbare tekst-PDF. Test geen onbekende verdachte PDF's op uw werkcomputer. Een hergeschreven PDF kan een bestaande digitale handtekening ongeldig maken; raadpleeg voor authentieke documenten het origineel.
+
+Bewaar de daadwerkelijke broncode, het lockbestand, buildinstructies, toepasselijke licentieteksten en broncodeverwijzingen bij de exacte release. Controleer de nieuwe EXE opnieuw met AVG en VirusTotal; gebruik alleen het nieuwe SHA-256-controlegetal. Het oorspronkelijke VirusTotal-resultaat geldt niet voor de nieuwe build.

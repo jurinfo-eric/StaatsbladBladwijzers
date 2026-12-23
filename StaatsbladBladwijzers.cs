@@ -1,5 +1,7 @@
+﻿// SPDX-License-Identifier: AGPL-3.0-only
+// Licentie: zie LICENSE. Gewijzigd 2026-12-23: metadata, licentievermelding en veiligheidsinformatie.
 // =====================================================================================
-//  Bladwijzers - Belgisch Staatsblad / wetteksten   (C# / .NET 8 / Windows Forms)
+//  Bladwijzers - Belgisch Staatsblad / wetteksten   (C# / .NET 10 / Windows Forms)
 //  Omzetting van het Python-script "staatsbladartikel.py".
 //
 //  Wat doet het programma?
@@ -58,7 +60,7 @@ namespace StaatsbladBladwijzers
 
     internal static class Thema
     {
-        public const string Versie = "1.0";
+        public const string Versie = "1.0.1";
         public static readonly Color Donker = Color.FromArgb(24, 43, 77);
         public static readonly Color Accent = Color.FromArgb(0, 102, 153);
         public static readonly Color Licht = Color.FromArgb(244, 246, 250);
@@ -1067,6 +1069,12 @@ namespace StaatsbladBladwijzers
 
             using (var pdf = new ITPdf.PdfDocument(new ITPdf.PdfReader(invoer), new ITPdf.PdfWriter(pad)))
             {
+                // iText-vermelding voor de AGPL-versie. Laat de bestaande Producer-regel
+                // ongemoeid: iText werkt de producer zelf bij bij het sluiten van de PDF.
+                var info = pdf.GetDocumentInfo();
+                info.SetMoreInfo("iTextCopyright", "Copyright (c) 1998-2026 Apryse Group NV");
+                info.SetMoreInfo("iTextLicense", "GNU Affero General Public License v3 (AGPL-3.0) - https://www.gnu.org/licenses/agpl-3.0.html");
+
                 // Bestaande bladwijzers van het origineel verwijderen
                 pdf.GetCatalog().GetPdfObject().Remove(ITPdf.PdfName.Outlines);
                 ITPdf.PdfOutline wortel = pdf.GetOutlines(false);
@@ -1138,9 +1146,9 @@ namespace StaatsbladBladwijzers
                     "•  Gebruik is voor eigen verantwoordelijkheid. De herkenning van de structuur en van de taal is " +
                     "automatisch en kan fouten bevatten: controleer de bladwijzers steeds steekproefsgewijs.\r\n\r\n" +
                     "•  Installeer of gebruik het programma niet op een netwerk zonder toestemming van de netwerkbeheerder.\r\n\r\n" +
-                    "•  Het programma is niet digitaal ondertekend: uw antivirus kan een (meestal valse) waarschuwing geven. " +
-                    "Controleer het bestand met uw eigen virusscanner en via www.virustotal.com.\r\n\r\n" +
-                    "•  Uw PDF wordt nergens naartoe gestuurd: alles gebeurt lokaal op uw computer."
+                    "•  Het programma is niet digitaal ondertekend: uw antivirus of Windows SmartScreen kan een waarschuwing geven. " +
+                    "Controleer het bestand; negeer geen waarschuwingen en schakel geen beveiliging uit.\r\n\r\n" +
+                    "•  De PDF-verwerking gebeurt lokaal op uw computer."
             };
 
             var ok = new Button
@@ -1184,7 +1192,7 @@ namespace StaatsbladBladwijzers
             MaximizeBox = false;
             MinimizeBox = false;
             ShowInTaskbar = false;
-            ClientSize = new Size(560, 330);
+            ClientSize = new Size(560, 365);
             Font = new Font("Segoe UI", 9.5f);
 
             int y = 14;
@@ -1203,9 +1211,9 @@ namespace StaatsbladBladwijzers
             y += 6;
             Controls.Add(new Label
             {
-                Text = "Opmerking: iText valt onder de AGPL-licentie. Wie dit programma aan derden doorgeeft, " +
-                       "moet ook de broncode ter beschikking stellen (van dit programma en van iText). " +
-                       "De licentietekst vindt u op https://www.gnu.org/licenses/agpl-3.0.html.",
+                Text = "Deze applicatie en iText worden onder AGPL-3.0 aangeboden, zonder garantie. " +
+                       "Wie het programma verspreidt, moet de vereiste overeenkomstige broncode beschikbaar houden. " +
+                       "Zie de licentie en de projectpagina voor broncode en voorwaarden.",
                 Location = new Point(16, y),
                 Size = new Size(528, 70)
             });
@@ -1214,7 +1222,11 @@ namespace StaatsbladBladwijzers
             lnk.LinkClicked += (s, e) => Open(lnk.Text);
             Controls.Add(lnk);
 
-            var ok = new Button { Text = "Sluiten", Size = new Size(100, 30), Location = new Point(444, 286), DialogResult = DialogResult.OK };
+            var bron = new LinkLabel { Text = "Broncode StaatsbladBladwijzers op GitHub", AutoSize = true, Location = new Point(16, 286) };
+            bron.LinkClicked += (s, e) => Open("https://github.com/jurinfo-eric/StaatsbladBladwijzers");
+            Controls.Add(bron);
+
+            var ok = new Button { Text = "Sluiten", Size = new Size(100, 30), Location = new Point(444, 321), DialogResult = DialogResult.OK };
             Controls.Add(ok);
             AcceptButton = ok;
             CancelButton = ok;
