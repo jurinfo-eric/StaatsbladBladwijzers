@@ -6,6 +6,8 @@ Onafhankelijke Nederlandstalige Windows-applicatie die automatisch aanklikbare, 
 
 ## Download en gebruik
 
+[![Download StaatsbladBladwijzers](https://img.shields.io/badge/DOWNLOAD-STAATSBLADBLADWIJZERS%201.0.1-brightgreen?style=for-the-badge)](https://github.com/jurinfo-eric/StaatsbladBladwijzers/releases/download/v1.0.1/StaatsbladBladwijzers.exe)
+
 Download uitsluitend `StaatsbladBladwijzers.exe` via Releases. De applicatie is bedoeld voor Windows x64 en wordt volgens de projectinstellingen zelfstandig gepubliceerd, zonder afzonderlijke .NET-installatie. Een PDF-lezer is nodig om het resultaat te bekijken.
 
 1. Controleer het EXE-bestand met uw antivirussoftware en open het alleen als u de herkomst vertrouwt.
