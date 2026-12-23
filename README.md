@@ -29,6 +29,41 @@ Microsoft Defender SmartScreen kan bij het downloaden of starten waarschuwen of 
 
 U kunt het publieke EXE-bestand aanvullend laten controleren via https://www.virustotal.com. Een gunstig resultaat biedt geen absolute veiligheidsgarantie. Geüploade bestanden kunnen met beveiligingspartners worden gedeeld; upload geen vertrouwelijke documenten. Vraag in een professionele omgeving vooraf toestemming aan de IT-verantwoordelijke en respecteer het beveiligingsbeleid.
 
+### Resultaten van de veiligheidscontrole via VirusTotal
+
+Het uitvoerbare bestand StaatsbladBladwijzers.exe werd op 23 december 2026 gecontroleerd via VirusTotal.
+
+- Antivirusdetecties: 1 op 69.
+- Beveiligingsleverancier: Bkav Pro.
+- Detectiemelding: W32.Malware.DA43DAFF.
+- Geen malwaredetecties, IDS- of Sigma-detecties in de getoonde gedragsanalyse. Wel werden technische gedragsindicatoren vastgesteld die nader onderzoek vereisen.
+
+De ontwikkelaar heeft vastgesteld dat Bkav Pro ook bij andere door hem ontwikkelde applicaties vergelijkbare waarschuwingen geeft.
+
+Mogelijk betreft het een foutieve detectie (false positive). Dit kan echter niet met zekerheid worden vastgesteld.
+
+**Rechtstreeks VirusTotal-analyserapport:**
+
+https://www.virustotal.com/gui/file/8b3eb92b140bf6e35fdc725571495121d74657b2edb7e152340f1b7c46082289
+
+**SHA-256-controlegetal:**
+
+`8b3eb92b140bf6e35fdc725571495121d74657b2edb7e152340f1b7c46082289`
+
+### Aanvullende informatie voor gebruikers van AVG Antivirus
+
+AVG Antivirus kan bij het eerste gebruik de uitvoering tijdelijk onderbreken om een aanvullende veiligheidsanalyse uit te voeren.
+
+Uit de praktijkervaring van de ontwikkelaar blijkt dat dergelijke controles bij zijn zelf ontwikkelde applicaties doorgaans ongeveer 30 seconden duren, waarna AVG de uitvoering toelaat.
+
+Laat deze controle volledig afronden en schakel uw antivirusbeveiliging niet uit.
+
+### Algemene veiligheidsopmerking
+
+Geen enkele antiviruscontrole biedt een absolute veiligheidsgarantie. De analyseresultaten kunnen in de toekomst wijzigen. Gebruikers worden aangemoedigd om zelf een actuele veiligheidscontrole uit te voeren en de geldende beveiligingsvoorschriften te respecteren.
+
+
+
 ## Disclaimer – afwijzing van aansprakelijkheid
 
 De applicatie wordt aangeboden in de staat waarin zij zich bevindt (as is), zonder uitdrukkelijke of stilzwijgende garantie inzake werking, betrouwbaarheid, veiligheid, volledigheid, nauwkeurigheid of geschiktheid voor een bepaald doel. Downloaden, bewaren, uitvoeren en gebruiken gebeurt op eigen risico en onder eigen verantwoordelijkheid.
